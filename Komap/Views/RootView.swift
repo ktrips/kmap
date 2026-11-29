@@ -105,7 +105,7 @@ private struct GoogleMapsSetupNoticeView: View {
 
 /// 画面下部のタブバーを使わず、`mapSession.selectedTab`に応じて
 /// マップ・My Trips・設定を切り替える。マップは全画面表示にし、左上に浮かせた
-/// 「マイ時空旅」「古地図選択」、右上に浮かせた「セットアップ」のボタンから他画面へ移動する。
+/// 「古地図選択」、右上に浮かせた「セットアップ」「マイ時空旅」のボタンから他画面へ移動する。
 private struct MainTabView: View {
     @EnvironmentObject private var mapSession: MapSessionState
 
@@ -138,22 +138,14 @@ private struct MainTabView: View {
     }
 }
 
-/// マップ画面の左上に浮かせる、「マイ時空旅」への直接のショートカットボタンと、
-/// その真下に並べた「古地図選択」ボタン（押すとすぐ古地図選択シートを開く）。
+/// マップ画面の左上に浮かせる「古地図選択」ボタン（押すとすぐ古地図選択シートを開く）。
+/// 「マイ時空旅」のボタンは右上のセットアップ（ハンバーガー）の真下に移した。
 private struct MapTopLeftControls: View {
     @EnvironmentObject private var mapSession: MapSessionState
     @State private var isPresentingOldMapPicker = false
 
     var body: some View {
         VStack(spacing: 10) {
-            Button {
-                mapSession.selectedTab = .myTimeTrip
-            } label: {
-                Image(systemName: "book.closed.fill")
-                    .roundControlButtonStyle()
-            }
-            .accessibilityLabel("マイ時空旅")
-
             Button {
                 // 歩行記録中も、これまで通り選び直しシートを開く（`OverlayControlPanel`と
                 // 同じ理由で、歩行中だけシートを開かない特別扱いをやめた）。
@@ -178,22 +170,33 @@ private struct MapTopLeftControls: View {
     }
 }
 
-/// マップ画面の右上に浮かせる、「セットアップ」への直接のショートカットボタン
+/// マップ画面の右上に浮かせる、「セットアップ」への直接のショートカットボタンと、
+/// その真下に並べた「マイ時空旅」ボタン
 /// （以前はハンバーガーメニューだったが、押すとすぐセットアップ画面を開く形にした。
 /// 「Komapの使い方」はセットアップ画面の下部に移した）。
 private struct MapTopRightControls: View {
     @EnvironmentObject private var mapSession: MapSessionState
 
     var body: some View {
-        Button {
-            mapSession.selectedTab = .settings
-        } label: {
-            Image(systemName: "line.3.horizontal")
-                .roundControlButtonStyle()
+        VStack(spacing: 10) {
+            Button {
+                mapSession.selectedTab = .settings
+            } label: {
+                Image(systemName: "line.3.horizontal")
+                    .roundControlButtonStyle()
+            }
+            .accessibilityLabel("セットアップ")
+
+            Button {
+                mapSession.selectedTab = .myTimeTrip
+            } label: {
+                Image(systemName: "book.closed.fill")
+                    .roundControlButtonStyle()
+            }
+            .accessibilityLabel("マイ時空旅")
         }
         .padding(.top, 8)
         .padding(.trailing, 16)
-        .accessibilityLabel("セットアップ")
     }
 }
 
