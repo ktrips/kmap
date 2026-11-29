@@ -1992,6 +1992,294 @@
       "lat": -34.6037,
       "lng": -58.3816,
       "group": null
+    },
+    {
+      "id": "easteurope-prague",
+      "overlayMapID": "easterneurope-heritage",
+      "name": "プラハ歴史地区",
+      "summary": "「百塔の街」。カレル橋・プラハ城・旧市街広場が並ぶ、チェコの首都（1992年登録）。",
+      "lat": 50.0875,
+      "lng": 14.4213,
+      "group": "Europe — 東欧3ヶ国 10の世界遺産めぐり"
+    },
+    {
+      "id": "easteurope-cesky-krumlov",
+      "overlayMapID": "easterneurope-heritage",
+      "name": "チェスキー・クルムロフ歴史地区",
+      "summary": "ヴルタヴァ川が蛇行する谷にたつ、中世の城下町。赤い屋根の家並みとクルムロフ城（1992年登録）。",
+      "lat": 48.8127,
+      "lng": 14.3175,
+      "group": null
+    },
+    {
+      "id": "easteurope-kutna-hora",
+      "overlayMapID": "easterneurope-heritage",
+      "name": "クトナー・ホラ",
+      "summary": "銀の採掘で栄えた中世の街。聖バルバラ教会とセドレツの納骨堂（1995年登録）。",
+      "lat": 49.9486,
+      "lng": 15.2683,
+      "group": null
+    },
+    {
+      "id": "easteurope-telc",
+      "overlayMapID": "easterneurope-heritage",
+      "name": "テルチ歴史地区",
+      "summary": "ルネサンス様式の切妻の家が連なるザハリアーシュ広場がある、池に囲まれた街（1992年登録）。",
+      "lat": 49.1844,
+      "lng": 15.4531,
+      "group": null
+    },
+    {
+      "id": "easteurope-warsaw",
+      "overlayMapID": "easterneurope-heritage",
+      "name": "ワルシャワ歴史地区",
+      "summary": "第二次大戦で破壊され、市民の手で元の姿に再建された旧市街と王宮広場（1980年登録）。",
+      "lat": 52.2497,
+      "lng": 21.0122,
+      "group": null
+    },
+    {
+      "id": "easteurope-krakow",
+      "overlayMapID": "easterneurope-heritage",
+      "name": "クラクフ歴史地区",
+      "summary": "かつてのポーランド王国の都。ヴァヴェル城と中央市場広場、織物会館（1978年登録）。",
+      "lat": 50.0614,
+      "lng": 19.9372,
+      "group": null
+    },
+    {
+      "id": "easteurope-malbork",
+      "overlayMapID": "easterneurope-heritage",
+      "name": "マルボルクのドイツ騎士団の城",
+      "summary": "ヴィスワ川（ノガト川）沿いにそびえる、中世ドイツ騎士団の赤レンガの巨大な城（1997年登録）。",
+      "lat": 54.0397,
+      "lng": 19.0286,
+      "group": null
+    },
+    {
+      "id": "easteurope-spis",
+      "overlayMapID": "easterneurope-heritage",
+      "name": "レヴォチャ歴史地区、スピシュ城及びその関連する文化財",
+      "summary": "中欧最大級の城跡スピシュ城と、聖ヤコブ教会のあるレヴォチャの街（1993年登録）。",
+      "lat": 48.9997,
+      "lng": 20.7686,
+      "group": null
+    },
+    {
+      "id": "easteurope-banska-stiavnica",
+      "overlayMapID": "easterneurope-heritage",
+      "name": "バンスカー・シュティアヴニツァ歴史都市",
+      "summary": "金・銀の鉱山で栄えた山あいの街。坂に建つ教会と旧・新城（1993年登録）。",
+      "lat": 48.4583,
+      "lng": 18.8983,
+      "group": null
+    },
+    {
+      "id": "easteurope-vlkolinec",
+      "overlayMapID": "easterneurope-heritage",
+      "name": "ヴルコリニェツ",
+      "summary": "山村の木造家屋が昔のまま残るスロバキアの小さな集落（1993年登録）。",
+      "lat": 49.0836,
+      "lng": 19.2994,
+      "group": null
+    },
+    {
+      "id": "balkans-skocjan",
+      "overlayMapID": "balkans-heritage",
+      "name": "シュコツィヤン洞窟群",
+      "summary": "スロベニアのカルスト地形にある、巨大な地下渓谷と洞窟（1986年登録）。",
+      "lat": 45.6642,
+      "lng": 13.9928,
+      "group": "Europe — バルカン半島 世界遺産めぐり"
+    },
+    {
+      "id": "balkans-plitvice",
+      "overlayMapID": "balkans-heritage",
+      "name": "プリトヴィツェ湖群国立公園",
+      "summary": "石灰華の段丘が16の湖と滝をつくる、クロアチアの森の中の湖水地帯（1979年登録）。",
+      "lat": 44.8654,
+      "lng": 15.582,
+      "group": null
+    },
+    {
+      "id": "balkans-sibenik",
+      "overlayMapID": "balkans-heritage",
+      "name": "シベニクの聖ヤコブ大聖堂",
+      "summary": "石だけで造られたルネサンス様式の大聖堂。クロアチア・ダルマチアの街（2000年登録）。",
+      "lat": 43.735,
+      "lng": 15.8903,
+      "group": null
+    },
+    {
+      "id": "balkans-trogir",
+      "overlayMapID": "balkans-heritage",
+      "name": "トロギール歴史都市",
+      "summary": "島に築かれた中世の街並みが残る、アドリア海の小さな港町（1997年登録）。",
+      "lat": 43.5167,
+      "lng": 16.2514,
+      "group": null
+    },
+    {
+      "id": "balkans-split",
+      "overlayMapID": "balkans-heritage",
+      "name": "スプリットのディオクレティアヌス宮殿",
+      "summary": "ローマ皇帝の宮殿の中に街が育った、アドリア海沿岸の歴史都市（1979年登録）。",
+      "lat": 43.5081,
+      "lng": 16.4402,
+      "group": null
+    },
+    {
+      "id": "balkans-dubrovnik",
+      "overlayMapID": "balkans-heritage",
+      "name": "ドゥブロヴニク旧市街",
+      "summary": "城壁に囲まれた「アドリア海の真珠」。かつての海洋共和国の街（1979年登録）。",
+      "lat": 42.6403,
+      "lng": 18.1083,
+      "group": null
+    },
+    {
+      "id": "balkans-kotor",
+      "overlayMapID": "balkans-heritage",
+      "name": "コトルの自然・文化歴史地域",
+      "summary": "フィヨルドのような湾の奥にある、ヴェネツィア時代の城壁都市（1979年登録）。",
+      "lat": 42.4247,
+      "lng": 18.7712,
+      "group": null
+    },
+    {
+      "id": "balkans-mostar",
+      "overlayMapID": "balkans-heritage",
+      "name": "モスタル旧市街の石橋",
+      "summary": "ネレトヴァ川にかかるオスマン時代の石のアーチ橋（スターリ・モスト）（2005年登録）。",
+      "lat": 43.3372,
+      "lng": 17.815,
+      "group": null
+    },
+    {
+      "id": "balkans-visegrad",
+      "overlayMapID": "balkans-heritage",
+      "name": "ヴィシェグラードのメフメド・パシャ・ソコロヴィチ橋",
+      "summary": "ドリナ川に架かる、11のアーチをもつオスマン時代の石橋（2007年登録）。",
+      "lat": 43.7822,
+      "lng": 19.2886,
+      "group": null
+    },
+    {
+      "id": "balkans-durmitor",
+      "overlayMapID": "balkans-heritage",
+      "name": "ドルミトル国立公園",
+      "summary": "氷河湖と深い峡谷があるモンテネグロの山岳地帯（1980年登録）。",
+      "lat": 43.15,
+      "lng": 19.05,
+      "group": null
+    },
+    {
+      "id": "balkans-studenica",
+      "overlayMapID": "balkans-heritage",
+      "name": "スタデニツァ修道院",
+      "summary": "12世紀にセルビアの王が建てた、白大理石の正教会修道院（1986年登録）。",
+      "lat": 43.4862,
+      "lng": 20.5326,
+      "group": null
+    },
+    {
+      "id": "balkans-stari-ras",
+      "overlayMapID": "balkans-heritage",
+      "name": "スタリ・ラスとソポチャニ修道院",
+      "summary": "セルビア最初の王国の都の跡と、フレスコ画で名高い修道院（1979年登録）。",
+      "lat": 43.15,
+      "lng": 20.4,
+      "group": null
+    },
+    {
+      "id": "balkans-decani",
+      "overlayMapID": "balkans-heritage",
+      "name": "ヴィソキ・デチャニ修道院",
+      "summary": "コソボの山あいにある、14世紀の聖堂とフレスコ画（2004年登録）。",
+      "lat": 42.5456,
+      "lng": 20.2681,
+      "group": null
+    },
+    {
+      "id": "balkans-gamzigrad",
+      "overlayMapID": "balkans-heritage",
+      "name": "ガムジグラード（ローマ宮殿）",
+      "summary": "ローマ皇帝ガレリウスが築いた、東セルビアの宮殿遺跡（2007年登録）。",
+      "lat": 43.8986,
+      "lng": 22.1861,
+      "group": null
+    },
+    {
+      "id": "balkans-ohrid",
+      "overlayMapID": "balkans-heritage",
+      "name": "オフリド地域の自然・文化遺産",
+      "summary": "オフリド湖畔にたつ、聖ソフィア聖堂など数多くの教会が残る古い街（1979年登録）。",
+      "lat": 41.1172,
+      "lng": 20.8019,
+      "group": null
+    },
+    {
+      "id": "balkans-berat",
+      "overlayMapID": "balkans-heritage",
+      "name": "ベラトとギロカストラの歴史地区（ベラト）",
+      "summary": "「千の窓の街」。丘の斜面にオスマン様式の白い家が重なる（2005年登録）。",
+      "lat": 40.7058,
+      "lng": 19.9522,
+      "group": null
+    },
+    {
+      "id": "balkans-gjirokaster",
+      "overlayMapID": "balkans-heritage",
+      "name": "ベラトとギロカストラの歴史地区（ギロカストラ）",
+      "summary": "石の屋根の家が並ぶ、アルバニア南部の「石の街」（2005年登録）。",
+      "lat": 40.0758,
+      "lng": 20.1389,
+      "group": null
+    },
+    {
+      "id": "balkans-butrint",
+      "overlayMapID": "balkans-heritage",
+      "name": "ブトリント",
+      "summary": "ギリシャ・ローマ・ビザンチンの遺跡が重なる、アルバニア南端の古代都市（1992年登録）。",
+      "lat": 39.7461,
+      "lng": 20.0214,
+      "group": null
+    },
+    {
+      "id": "balkans-boyana",
+      "overlayMapID": "balkans-heritage",
+      "name": "ボヤナ教会",
+      "summary": "13世紀のフレスコ画で知られる、ソフィア郊外の小さな教会（1979年登録）。",
+      "lat": 42.644,
+      "lng": 23.266,
+      "group": null
+    },
+    {
+      "id": "balkans-rila",
+      "overlayMapID": "balkans-heritage",
+      "name": "リラ修道院",
+      "summary": "ブルガリア正教の総本山。リラ山地の谷にある壁画の修道院（1983年登録）。",
+      "lat": 42.1334,
+      "lng": 23.34,
+      "group": null
+    },
+    {
+      "id": "balkans-kazanlak",
+      "overlayMapID": "balkans-heritage",
+      "name": "カザンラクのトラキア人墓",
+      "summary": "バラの谷の近くにある、古代トラキア人の壁画の墓（1979年登録）。",
+      "lat": 42.6167,
+      "lng": 25.4,
+      "group": null
+    },
+    {
+      "id": "balkans-nessebar",
+      "overlayMapID": "balkans-heritage",
+      "name": "古代都市ネセバル",
+      "summary": "黒海に突き出す小さな半島の、ビザンチン様式の教会が残る古い港町（1983年登録）。",
+      "lat": 42.6592,
+      "lng": 27.736,
+      "group": null
     }
   ],
   "mergedInto": {

@@ -512,6 +512,46 @@
       "webImage": "old_map_brussels.jpg"
     },
     {
+      "swiftName": "easternEuropeHeritage",
+      "id": "easterneurope-heritage",
+      "title": "東欧3ヶ国 10の世界遺産めぐり（チェコ・ポーランド・スロバキア）",
+      "era": "中欧・東欧の歴史地区（中世〜バロック）",
+      "summary": "チェコ・ポーランド・スロバキアの3ヶ国にまたがる、10か所の世界遺産をめぐる広域の古地図です。プラハ、チェスキー・クルムロフ、クトナー・ホラ、テルチ、ワルシャワ、クラクフ、マルボルク城、スピシュ城、バンスカー・シュティアヴニツァ、ヴルコリニェツをたどります。",
+      "imageAssetName": "OldMap_EasternEurope",
+      "southWest": [
+        47.6,
+        11.8
+      ],
+      "northEast": [
+        55.6,
+        24.6
+      ],
+      "notes": [],
+      "boundsNotes": [],
+      "category": "easternEurope",
+      "webImage": "old_map_eastern_europe.jpg"
+    },
+    {
+      "swiftName": "balkansHeritage",
+      "id": "balkans-heritage",
+      "title": "バルカン半島 世界遺産めぐり",
+      "era": "中世〜オスマン帝国期の歴史都市・修道院",
+      "summary": "スロベニアからブルガリアまで、バルカン半島の世界遺産をめぐる広域の古地図です。アドリア海沿岸のドゥブロヴニク・コトル・スプリット、モスタルの石橋、セルビアの修道院、オフリド湖、ベラト、リラ修道院、ネセバルなどをたどります。",
+      "imageAssetName": "OldMap_Balkans",
+      "southWest": [
+        39.3,
+        12.8
+      ],
+      "northEast": [
+        46.2,
+        29.4
+      ],
+      "notes": [],
+      "boundsNotes": [],
+      "category": "balkans",
+      "webImage": "old_map_balkans.jpg"
+    },
+    {
       "swiftName": "beijing",
       "id": "beijing-qing",
       "title": "北京・紫禁城と内城（清代）",
