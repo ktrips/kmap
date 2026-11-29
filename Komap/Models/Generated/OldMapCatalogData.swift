@@ -288,6 +288,36 @@ extension OldMapCatalog {
         northEast: CLLocationCoordinate2D(latitude: 50.8525, longitude: 4.3641)
     )
 
+    static let easternEuropeHeritage = HistoricalOverlayMap(
+        id: "easterneurope-heritage",
+        title: "東欧3ヶ国 10の世界遺産めぐり（チェコ・ポーランド・スロバキア）",
+        era: "中欧・東欧の歴史地区（中世〜バロック）",
+        summary: "チェコ・ポーランド・スロバキアの3ヶ国にまたがる、10か所の世界遺産をめぐる広域の古地図です。プラハ、チェスキー・クルムロフ、クトナー・ホラ、テルチ、ワルシャワ、クラクフ、マルボルク城、スピシュ城、バンスカー・シュティアヴニツァ、ヴルコリニェツをたどります。",
+        imageAssetName: "OldMap_EasternEurope",
+        southWest: CLLocationCoordinate2D(latitude: 47.6, longitude: 11.8),
+        northEast: CLLocationCoordinate2D(latitude: 55.6, longitude: 24.6)
+    )
+
+    static let balkansHeritage = HistoricalOverlayMap(
+        id: "balkans-heritage",
+        title: "バルカン半島 世界遺産めぐり",
+        era: "中世〜オスマン帝国期の歴史都市・修道院",
+        summary: "スロベニアからブルガリアまで、バルカン半島の世界遺産をめぐる広域の古地図です。アドリア海沿岸のドゥブロヴニク・コトル・スプリット、モスタルの石橋、セルビアの修道院、オフリド湖、ベラト、リラ修道院、ネセバルなどをたどります。",
+        imageAssetName: "OldMap_Balkans",
+        southWest: CLLocationCoordinate2D(latitude: 39.3, longitude: 12.8),
+        northEast: CLLocationCoordinate2D(latitude: 46.2, longitude: 29.4)
+    )
+
+    static let ottomanConquest = HistoricalOverlayMap(
+        id: "ottoman-conquest",
+        title: "オスマン帝国のヨーロッパ進出 10か所めぐり",
+        era: "14〜16世紀（1361年エディルネ〜1541年ブダ）",
+        summary: "オスマン帝国が14世紀から16世紀にかけてヨーロッパへ進出した足跡をたどる広域の古地図です。エディルネ、ソフィア、コソヴォの戦場、ニコポル、ヴァルナ、コンスタンティノープル、ベオグラード、モハーチ、ウィーン、ブダの10か所をめぐります。",
+        imageAssetName: "OldMap_Ottoman",
+        southWest: CLLocationCoordinate2D(latitude: 39.6, longitude: 15.0),
+        northEast: CLLocationCoordinate2D(latitude: 48.8, longitude: 31.6)
+    )
+
     // Asia・Americaリージョンの古地図。OpenStreetMapの現在の地図データ（海岸線・水面・通り・建物・城壁）を
     // もとに、各地域の古地図の様式で描いたオリジナル画像（`scripts/global_maps/render_world.py`）。
     // 中国の都市は、端末のGPSと同じ世界測地系（WGS84）の座標で描いている。
@@ -434,6 +464,9 @@ extension OldMapCatalog {
         paris,
         london,
         brussels,
+        easternEuropeHeritage,
+        balkansHeritage,
+        ottomanConquest,
         beijing,
         xian,
         lhasa,
@@ -471,6 +504,9 @@ extension OldMapCatalog {
         "paris-montmartre": .westernEurope,
         "london-shakespeare": .westernEurope,
         "brussels-1850": .westernEurope,
+        "easterneurope-heritage": .easternEurope,
+        "balkans-heritage": .balkans,
+        "ottoman-conquest": .ottomanConquest,
         "beijing-qing": .ancientCapitals,
         "xian-changan": .ancientCapitals,
         "lhasa-holy-city": .ancientCapitals,
