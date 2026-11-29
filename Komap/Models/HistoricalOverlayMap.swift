@@ -161,6 +161,8 @@ enum OldMapCatalog {
         case easternEurope = "東欧の世界遺産巡り"
         /// Europeのバルカン半島（スロベニア〜ブルガリア）の世界遺産めぐり。
         case balkans = "バルカン半島の世界遺産巡り"
+        /// Europeのオスマン帝国のヨーロッパ進出（エディルネ〜ウィーン・ブダの10か所）。
+        case ottomanConquest = "オスマン帝国の征服巡り"
         /// Asiaの古都・聖地（北京・西安・ラサ・アンコール・デリー・イスファハーン・エルサレム）。
         case ancientCapitals = "古都・聖地巡り"
         /// Americaの歴史地区（ボストン・ニューヨーク・メキシコシティ・クスコ・ブエノスアイレス）。

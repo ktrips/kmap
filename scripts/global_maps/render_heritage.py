@@ -86,6 +86,28 @@ MAPS = {
                    "North Macedonia": (21.7, 41.6), "Bulgaria": (25.0, 43.45), "Slovenia": (14.8, 45.9)},
         small=["Bosnia and Herz.", "Montenegro", "Kosovo", "Albania", "North Macedonia", "Slovenia"],
     ),
+    "ottoman": dict(
+        id="ottoman-conquest", asset="OldMap_Ottoman", file="old_map_ottoman.jpg",
+        target=["Turkey", "Bulgaria", "Serbia", "Kosovo", "North Macedonia", "Greece", "Albania", "Bosnia and Herz.",
+                "Montenegro", "Hungary", "Austria"],
+        tints={"Turkey": rgb("b7cf9a"), "Bulgaria": rgb("b7cf9a"), "Serbia": rgb("b7cf9a"), "Kosovo": rgb("b7cf9a"),
+               "North Macedonia": rgb("b7cf9a"), "Greece": rgb("b7cf9a"), "Albania": rgb("b7cf9a"),
+               "Bosnia and Herz.": rgb("b7cf9a"), "Montenegro": rgb("b7cf9a"), "Hungary": rgb("e6c28e"),
+               "Austria": rgb("e6cf8e"), "Croatia": rgb("e6cf8e"), "Romania": rgb("c8d6b0"), "Slovakia": rgb("e6cf8e"),
+               "Moldova": rgb("c8d6b0"), "Slovenia": rgb("e6cf8e")},
+        countries={"Bulgaria": "BULGARIA", "Serbia": "SERBIA", "Hungary": "HUNGARIA",
+                   "Austria": "AUSTRIA", "Romania": "WALACHIA", "Greece": "RUMELI", "Albania": "ARNAVUTLUK",
+                   "Croatia": "CROATIA", "Bosnia and Herz.": "BOSNA", "Italy": "ITALIA", "Slovakia": "SLOVAKIA",
+                   "Ukraine": "POLONIA", "Moldova": "MOLDAVIA"},
+        label_pos={"Turkey": (31.0, 40.2), "Romania": (25.0, 45.0), "Greece": (22.2, 39.9), "Bulgaria": (24.9, 42.55),
+                   "Hungary": (19.3, 47.3), "Serbia": (20.6, 44.0)},
+        small=["Albania", "Bosnia and Herz.", "Croatia", "Slovakia", "Moldova", "Serbia", "Bulgaria"],
+        title=["IMPERIUM OTTOMANICUM", "Expansio in Europam · 1361 — 1541", "オスマン帝国の征服をたどる10か所", "KOMAP · EUROPE"],
+        labels={"edirne": "Edirne 1361", "sofia": "Sofia 1382", "kosovo-polje": "Kosovo Polje 1389",
+                "nicopolis": "Nikopol 1396", "varna": "Varna 1444", "istanbul": "Konstantiniyye 1453",
+                "belgrade": "Belgrad 1521", "mohacs": "Mohács 1526", "vienna": "Wien 1529", "buda": "Buda 1541"},
+        bar=(200, "200 km"), cart="bl",
+    ),
 }
 
 

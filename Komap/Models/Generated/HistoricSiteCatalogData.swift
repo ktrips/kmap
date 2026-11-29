@@ -1822,6 +1822,77 @@ extension HistoricSiteCatalog {
             summary: "黒海に突き出す小さな半島の、ビザンチン様式の教会が残る古い港町（1983年登録）。",
             coordinate: CLLocationCoordinate2D(latitude: 42.6592, longitude: 27.736)
         ),
+        // Europe — オスマン帝国のヨーロッパ進出 10か所めぐり
+        HistoricSite(
+            id: "ottoman-edirne",
+            overlayMapID: "ottoman-conquest",
+            name: "エディルネ（1361年）",
+            summary: "ムラト1世が占領し、のちに首都としたバルカン進出の拠点。後にセリミエ・モスクが建つ。",
+            coordinate: CLLocationCoordinate2D(latitude: 41.6772, longitude: 26.5557)
+        ),
+        HistoricSite(
+            id: "ottoman-sofia",
+            overlayMapID: "ottoman-conquest",
+            name: "ソフィア（1382年）",
+            summary: "ブルガリアの古都。長い攻防の末オスマン帝国の手に落ち、約500年の支配が始まった。",
+            coordinate: CLLocationCoordinate2D(latitude: 42.6977, longitude: 23.3219)
+        ),
+        HistoricSite(
+            id: "ottoman-kosovo-polje",
+            overlayMapID: "ottoman-conquest",
+            name: "コソヴォの戦い（1389年）",
+            summary: "ムラト1世のオスマン軍とセルビアを中心とする連合軍が戦った古戦場。ムラト1世は戦いの最中に暗殺された。",
+            coordinate: CLLocationCoordinate2D(latitude: 42.6667, longitude: 21.1)
+        ),
+        HistoricSite(
+            id: "ottoman-nicopolis",
+            overlayMapID: "ottoman-conquest",
+            name: "ニコポリの戦い（1396年）",
+            summary: "ドナウ川沿いで、ハンガリー王ジギスムントらの十字軍がオスマン軍に敗れた。",
+            coordinate: CLLocationCoordinate2D(latitude: 43.7064, longitude: 24.8938)
+        ),
+        HistoricSite(
+            id: "ottoman-varna",
+            overlayMapID: "ottoman-conquest",
+            name: "ヴァルナの戦い（1444年）",
+            summary: "黒海沿岸で、ハンガリー・ポーランド王ヴワディスワフ3世の軍がムラト2世に敗れた。",
+            coordinate: CLLocationCoordinate2D(latitude: 43.2141, longitude: 27.9147)
+        ),
+        HistoricSite(
+            id: "ottoman-istanbul",
+            overlayMapID: "ottoman-conquest",
+            name: "コンスタンティノープル（1453年）",
+            summary: "メフメト2世が東ローマ帝国を滅ぼした街。以後イスタンブールとしてオスマン帝国の都になった。",
+            coordinate: CLLocationCoordinate2D(latitude: 41.0082, longitude: 28.9784)
+        ),
+        HistoricSite(
+            id: "ottoman-belgrade",
+            overlayMapID: "ottoman-conquest",
+            name: "ベオグラード（1521年）",
+            summary: "サヴァ川とドナウ川が合流する要衝。スレイマン大帝がハンガリー進出の足がかりにした。",
+            coordinate: CLLocationCoordinate2D(latitude: 44.8231, longitude: 20.4502)
+        ),
+        HistoricSite(
+            id: "ottoman-mohacs",
+            overlayMapID: "ottoman-conquest",
+            name: "モハーチの戦い（1526年）",
+            summary: "スレイマン大帝がハンガリー軍を破り、国王ラヨシュ2世が戦死した古戦場。",
+            coordinate: CLLocationCoordinate2D(latitude: 45.9833, longitude: 18.6833)
+        ),
+        HistoricSite(
+            id: "ottoman-vienna",
+            overlayMapID: "ottoman-conquest",
+            name: "ウィーン包囲（1529年）",
+            summary: "スレイマン大帝が12万の大軍で包囲したが、2か月で退いた。オスマン進出の西の限界。",
+            coordinate: CLLocationCoordinate2D(latitude: 48.2082, longitude: 16.3738)
+        ),
+        HistoricSite(
+            id: "ottoman-buda",
+            overlayMapID: "ottoman-conquest",
+            name: "ブダ（1541年）",
+            summary: "ドナウ川沿いのハンガリーの都。1541年にオスマン帝国に占領され、約150年支配された。",
+            coordinate: CLLocationCoordinate2D(latitude: 47.4979, longitude: 19.0402)
+        ),
     ]
 
     /// 置き換えによって廃止されたチェックポイントID → 置き換え先IDの対応表（例: 個人の古地図を同梱の古地図に置き換えた時）。

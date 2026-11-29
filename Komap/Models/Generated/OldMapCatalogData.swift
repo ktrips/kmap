@@ -308,6 +308,16 @@ extension OldMapCatalog {
         northEast: CLLocationCoordinate2D(latitude: 46.2, longitude: 29.4)
     )
 
+    static let ottomanConquest = HistoricalOverlayMap(
+        id: "ottoman-conquest",
+        title: "オスマン帝国のヨーロッパ進出 10か所めぐり",
+        era: "14〜16世紀（1361年エディルネ〜1541年ブダ）",
+        summary: "オスマン帝国が14世紀から16世紀にかけてヨーロッパへ進出した足跡をたどる広域の古地図です。エディルネ、ソフィア、コソヴォの戦場、ニコポル、ヴァルナ、コンスタンティノープル、ベオグラード、モハーチ、ウィーン、ブダの10か所をめぐります。",
+        imageAssetName: "OldMap_Ottoman",
+        southWest: CLLocationCoordinate2D(latitude: 39.6, longitude: 15.0),
+        northEast: CLLocationCoordinate2D(latitude: 48.8, longitude: 31.6)
+    )
+
     // Asia・Americaリージョンの古地図。OpenStreetMapの現在の地図データ（海岸線・水面・通り・建物・城壁）を
     // もとに、各地域の古地図の様式で描いたオリジナル画像（`scripts/global_maps/render_world.py`）。
     // 中国の都市は、端末のGPSと同じ世界測地系（WGS84）の座標で描いている。
@@ -456,6 +466,7 @@ extension OldMapCatalog {
         brussels,
         easternEuropeHeritage,
         balkansHeritage,
+        ottomanConquest,
         beijing,
         xian,
         lhasa,
@@ -495,6 +506,7 @@ extension OldMapCatalog {
         "brussels-1850": .westernEurope,
         "easterneurope-heritage": .easternEurope,
         "balkans-heritage": .balkans,
+        "ottoman-conquest": .ottomanConquest,
         "beijing-qing": .ancientCapitals,
         "xian-changan": .ancientCapitals,
         "lhasa-holy-city": .ancientCapitals,

@@ -213,6 +213,15 @@ export const OLD_MAP_DATA: OldMapEntry[] = [
     northEast: { lat: 46.2, lng: 29.4 },
   },
   {
+    id: "ottoman-conquest",
+    title: "オスマン帝国のヨーロッパ進出 10か所めぐり",
+    era: "14〜16世紀（1361年エディルネ〜1541年ブダ）",
+    summary: "オスマン帝国が14世紀から16世紀にかけてヨーロッパへ進出した足跡をたどる広域の古地図です。エディルネ、ソフィア、コソヴォの戦場、ニコポル、ヴァルナ、コンスタンティノープル、ベオグラード、モハーチ、ウィーン、ブダの10か所をめぐります。",
+    imageUrl: "/old-maps/old_map_ottoman.jpg",
+    southWest: { lat: 39.6, lng: 15 },
+    northEast: { lat: 48.8, lng: 31.6 },
+  },
+  {
     id: "beijing-qing",
     title: "北京・紫禁城と内城（清代）",
     era: "清代（18世紀・乾隆期）",
@@ -633,4 +642,15 @@ export const HISTORIC_SITE_DATA: HistoricSiteEntry[] = [
   { id: "balkans-rila", name: "リラ修道院", overlayMapID: "balkans-heritage", coordinate: { lat: 42.1334, lng: 23.34 } },
   { id: "balkans-kazanlak", name: "カザンラクのトラキア人墓", overlayMapID: "balkans-heritage", coordinate: { lat: 42.6167, lng: 25.4 } },
   { id: "balkans-nessebar", name: "古代都市ネセバル", overlayMapID: "balkans-heritage", coordinate: { lat: 42.6592, lng: 27.736 } },
+  // Europe — オスマン帝国のヨーロッパ進出 10か所めぐり
+  { id: "ottoman-edirne", name: "エディルネ（1361年）", overlayMapID: "ottoman-conquest", coordinate: { lat: 41.6772, lng: 26.5557 } },
+  { id: "ottoman-sofia", name: "ソフィア（1382年）", overlayMapID: "ottoman-conquest", coordinate: { lat: 42.6977, lng: 23.3219 } },
+  { id: "ottoman-kosovo-polje", name: "コソヴォの戦い（1389年）", overlayMapID: "ottoman-conquest", coordinate: { lat: 42.6667, lng: 21.1 } },
+  { id: "ottoman-nicopolis", name: "ニコポリの戦い（1396年）", overlayMapID: "ottoman-conquest", coordinate: { lat: 43.7064, lng: 24.8938 } },
+  { id: "ottoman-varna", name: "ヴァルナの戦い（1444年）", overlayMapID: "ottoman-conquest", coordinate: { lat: 43.2141, lng: 27.9147 } },
+  { id: "ottoman-istanbul", name: "コンスタンティノープル（1453年）", overlayMapID: "ottoman-conquest", coordinate: { lat: 41.0082, lng: 28.9784 } },
+  { id: "ottoman-belgrade", name: "ベオグラード（1521年）", overlayMapID: "ottoman-conquest", coordinate: { lat: 44.8231, lng: 20.4502 } },
+  { id: "ottoman-mohacs", name: "モハーチの戦い（1526年）", overlayMapID: "ottoman-conquest", coordinate: { lat: 45.9833, lng: 18.6833 } },
+  { id: "ottoman-vienna", name: "ウィーン包囲（1529年）", overlayMapID: "ottoman-conquest", coordinate: { lat: 48.2082, lng: 16.3738 } },
+  { id: "ottoman-buda", name: "ブダ（1541年）", overlayMapID: "ottoman-conquest", coordinate: { lat: 47.4979, lng: 19.0402 } },
 ];

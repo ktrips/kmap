@@ -2280,6 +2280,96 @@
       "lat": 42.6592,
       "lng": 27.736,
       "group": null
+    },
+    {
+      "id": "ottoman-edirne",
+      "overlayMapID": "ottoman-conquest",
+      "name": "エディルネ（1361年）",
+      "summary": "ムラト1世が占領し、のちに首都としたバルカン進出の拠点。後にセリミエ・モスクが建つ。",
+      "lat": 41.6772,
+      "lng": 26.5557,
+      "group": "Europe — オスマン帝国のヨーロッパ進出 10か所めぐり"
+    },
+    {
+      "id": "ottoman-sofia",
+      "overlayMapID": "ottoman-conquest",
+      "name": "ソフィア（1382年）",
+      "summary": "ブルガリアの古都。長い攻防の末オスマン帝国の手に落ち、約500年の支配が始まった。",
+      "lat": 42.6977,
+      "lng": 23.3219,
+      "group": null
+    },
+    {
+      "id": "ottoman-kosovo-polje",
+      "overlayMapID": "ottoman-conquest",
+      "name": "コソヴォの戦い（1389年）",
+      "summary": "ムラト1世のオスマン軍とセルビアを中心とする連合軍が戦った古戦場。ムラト1世は戦いの最中に暗殺された。",
+      "lat": 42.6667,
+      "lng": 21.1,
+      "group": null
+    },
+    {
+      "id": "ottoman-nicopolis",
+      "overlayMapID": "ottoman-conquest",
+      "name": "ニコポリの戦い（1396年）",
+      "summary": "ドナウ川沿いで、ハンガリー王ジギスムントらの十字軍がオスマン軍に敗れた。",
+      "lat": 43.7064,
+      "lng": 24.8938,
+      "group": null
+    },
+    {
+      "id": "ottoman-varna",
+      "overlayMapID": "ottoman-conquest",
+      "name": "ヴァルナの戦い（1444年）",
+      "summary": "黒海沿岸で、ハンガリー・ポーランド王ヴワディスワフ3世の軍がムラト2世に敗れた。",
+      "lat": 43.2141,
+      "lng": 27.9147,
+      "group": null
+    },
+    {
+      "id": "ottoman-istanbul",
+      "overlayMapID": "ottoman-conquest",
+      "name": "コンスタンティノープル（1453年）",
+      "summary": "メフメト2世が東ローマ帝国を滅ぼした街。以後イスタンブールとしてオスマン帝国の都になった。",
+      "lat": 41.0082,
+      "lng": 28.9784,
+      "group": null
+    },
+    {
+      "id": "ottoman-belgrade",
+      "overlayMapID": "ottoman-conquest",
+      "name": "ベオグラード（1521年）",
+      "summary": "サヴァ川とドナウ川が合流する要衝。スレイマン大帝がハンガリー進出の足がかりにした。",
+      "lat": 44.8231,
+      "lng": 20.4502,
+      "group": null
+    },
+    {
+      "id": "ottoman-mohacs",
+      "overlayMapID": "ottoman-conquest",
+      "name": "モハーチの戦い（1526年）",
+      "summary": "スレイマン大帝がハンガリー軍を破り、国王ラヨシュ2世が戦死した古戦場。",
+      "lat": 45.9833,
+      "lng": 18.6833,
+      "group": null
+    },
+    {
+      "id": "ottoman-vienna",
+      "overlayMapID": "ottoman-conquest",
+      "name": "ウィーン包囲（1529年）",
+      "summary": "スレイマン大帝が12万の大軍で包囲したが、2か月で退いた。オスマン進出の西の限界。",
+      "lat": 48.2082,
+      "lng": 16.3738,
+      "group": null
+    },
+    {
+      "id": "ottoman-buda",
+      "overlayMapID": "ottoman-conquest",
+      "name": "ブダ（1541年）",
+      "summary": "ドナウ川沿いのハンガリーの都。1541年にオスマン帝国に占領され、約150年支配された。",
+      "lat": 47.4979,
+      "lng": 19.0402,
+      "group": null
     }
   ],
   "mergedInto": {
