@@ -261,9 +261,11 @@ export function TripDetail({ trip, currentUser = null, onRequestSignIn }: Props)
                 <span className="trip-meta-owner">👤 {trip.ownerDisplayName}</span>
               )}
               <span>📅 {dateFormatter.format(trip.startedAt)}</span>
-              <span>🚶 {distanceLabel(trip.totalDistanceMeters)}</span>
+              <span>
+                🚶 {distanceLabel(trip.totalDistanceMeters)}
+                {duration && ` / ${duration}`}
+              </span>
               {trip.stepCount !== null && <span>👣 {trip.stepCount}歩</span>}
-              {duration && <span>🕐 {duration}</span>}
               <button type="button" className="trip-info-link" onClick={() => scrollTo(checkpointsRef)}>
                 📍 CP {checkpointCount}
               </button>
