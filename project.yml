@@ -33,6 +33,8 @@ targets:
       path: Komap/Resources/Info.plist
       properties:
         CFBundleDisplayName: "Komap 古地図巡り"
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
         GMSApiKey: "$(GOOGLE_MAPS_API_KEY)"
         OpenAIApiKeyDefault: "$(OPENAI_API_KEY_DEFAULT)"
         UILaunchScreen: {}
@@ -73,7 +75,7 @@ targets:
         DEVELOPMENT_TEAM: N5H836M425
         SWIFT_VERSION: "5.0"
         MARKETING_VERSION: "1.0"
-        CURRENT_PROJECT_VERSION: "1"
+        CURRENT_PROJECT_VERSION: "34"
         TARGETED_DEVICE_FAMILY: "1"
         ENABLE_PREVIEWS: "YES"
     dependencies:
@@ -111,6 +113,8 @@ targets:
       path: "Komap Watch App/Info.plist"
       properties:
         CFBundleDisplayName: "Komap"
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
         WKApplication: true
         WKCompanionAppBundleIdentifier: com.komap.Komap
         UISupportedInterfaceOrientations:
@@ -133,7 +137,7 @@ targets:
         DEVELOPMENT_TEAM: N5H836M425
         SWIFT_VERSION: "5.0"
         MARKETING_VERSION: "1.0"
-        CURRENT_PROJECT_VERSION: "1"
+        CURRENT_PROJECT_VERSION: "34"
         TARGETED_DEVICE_FAMILY: "4"
         ENABLE_PREVIEWS: "YES"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon

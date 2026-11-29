@@ -36,6 +36,20 @@ export function isInMainlandChina({ lat, lng }: LatLng): boolean {
   return inside;
 }
 
+/** 地図上の座標（GCJ-02 の場合がある）を WGS84 に戻す（繰り返し計算で逆変換する）。 */
+export function fromDisplay(point: LatLng): LatLng {
+  if (!isInMainlandChina(point)) return point;
+  let guess = point;
+  for (let i = 0; i < 4; i += 1) {
+    const shifted = toDisplay(guess);
+    guess = {
+      lat: guess.lat - (shifted.lat - point.lat),
+      lng: guess.lng - (shifted.lng - point.lng),
+    };
+  }
+  return guess;
+}
+
 /** WGS84 → 地図に描く座標（中国本土なら GCJ-02）。 */
 export function toDisplay(point: LatLng): LatLng {
   if (!isInMainlandChina(point)) return point;

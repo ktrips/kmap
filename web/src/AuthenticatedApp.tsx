@@ -51,7 +51,7 @@ export default function AuthenticatedApp({ user, sharedTrips, onSignOut }: Props
   const [tab, setTab] = useState<SidebarTab>("trips");
   const [selectedMap, setSelectedMap] = useState<OldMapEntry | null>(null);
   const [isKindleOpen, setIsKindleOpen] = useKindleDeepLink();
-  const isAdmin = user.email === ADMIN_EMAIL;
+  const isAdmin = user.email?.toLowerCase() === ADMIN_EMAIL;
   // 「時空旅」タブは、自分の記録と他ユーザーが公開した時空旅の
   // 両方を並べる。自分の記録のうち公開中のものは、公開中の旅の一覧にも
   // 含まれるため、重複して2件表示されないよう自分のID分は公開中の旅の一覧から
@@ -174,7 +174,7 @@ export default function AuthenticatedApp({ user, sharedTrips, onSignOut }: Props
                 <PlaceDetail place={selectedPlace} />
               </>
             ) : (
-              <OldMapDetail map={selectedMap} />
+              <OldMapDetail map={selectedMap} isAdmin={isAdmin} />
             ))}
           {tab === "admin" && isAdmin && (
             <AdminFunnelReport>

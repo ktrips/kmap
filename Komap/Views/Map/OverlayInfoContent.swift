@@ -9,6 +9,8 @@ struct OverlayInfoContent: View {
     /// 詳細画面でだけ添える補足（分類・範囲）。
     var category: String?
     var showsRange = false
+    /// 管理者がポイントを削除できる時に、一覧の各行に削除ボタンを出す。
+    var onDeleteCheckpoint: ((HistoricSite) -> Void)? = nil
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
@@ -52,6 +54,15 @@ struct OverlayInfoContent: View {
                                         .font(.footnote)
                                         .foregroundStyle(.secondary)
                                 }
+                            }
+                            if let onDeleteCheckpoint {
+                                Spacer(minLength: 8)
+                                Button(role: .destructive) {
+                                    onDeleteCheckpoint(site)
+                                } label: {
+                                    Image(systemName: "trash")
+                                }
+                                .accessibilityLabel("「\(site.name)」を削除")
                             }
                         }
                     }

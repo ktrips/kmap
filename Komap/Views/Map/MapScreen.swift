@@ -190,7 +190,7 @@ struct MapScreen: View {
             ? OldMapCatalog.visibleIncludingCustom.filter { $0.contains(coordinate) }
             : [mapSession.selectedOverlay].compactMap { $0 }
         guard let overlay = candidates.first(where: {
-            OverlayCheckpointEditing.canAddCheckpoint(toOverlayID: $0.id, isAdmin: authService.isAdmin)
+            OverlayCheckpointEditing.canEditCheckpoints(overlayID: $0.id, isAdmin: authService.isAdmin)
         }) else { return }
         UIImpactFeedbackGenerator(style: .medium).impactOccurred()
         checkpointAddRequest = CheckpointAddRequest(overlay: overlay, coordinate: coordinate)
@@ -456,6 +456,10 @@ struct MapScreen: View {
                 onManualCheckIn: { walkRouteID in
                     manuallyCheckIn(site, walkRouteID: walkRouteID)
                     tappedCheckpoint = nil
+                },
+                onDeleted: {
+                    tappedCheckpoint = nil
+                    recomputeActiveCheckpoints()
                 }
             )
         }

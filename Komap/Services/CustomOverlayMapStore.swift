@@ -248,13 +248,14 @@ enum CustomOverlayMapStore {
     }
 }
 
-/// 古地図へのチェックポイントの追加（編集画面・地図の長押しで共通）。
+/// 古地図へのチェックポイントの追加・削除（編集画面・地図の長押し・ポイント詳細で共通）。
 ///
-/// 同梱の古地図は管理者だけが追加でき、クラウド（`AdminCheckpointCloud`）経由で全員の端末・Webに配る。
-/// 自分で追加した古地図（`CustomOverlayMapStore`）は誰でも追加でき、公開中ならクラウドの公開データも作り直す。
+/// 同梱の古地図は管理者だけが追加・削除でき、クラウド（`AdminCheckpointCloud`）経由で全員の端末・Webに配る。
+/// 自分で追加した古地図（`CustomOverlayMapStore`）は誰でも追加・削除でき、公開中ならクラウドの公開データも作り直す。
 enum OverlayCheckpointEditing {
-    /// この古地図にチェックポイントを追加できるか。
-    static func canAddCheckpoint(toOverlayID overlayID: String, isAdmin: Bool) -> Bool {
+    /// この古地図にチェックポイントを追加・削除できるか。
+    /// 同梱の古地図は管理者だけ、自分で追加した古地図は誰でも編集できる。
+    static func canEditCheckpoints(overlayID: String, isAdmin: Bool) -> Bool {
         if OldMapCatalog.isBundled(id: overlayID) { return isAdmin }
         return CustomOverlayMapStore.all().contains { $0.id == overlayID }
     }
@@ -274,6 +275,16 @@ enum OverlayCheckpointEditing {
             CustomOverlayMapStore.addCheckpoint(
                 toOverlayID: overlayID, name: pointName, summary: pointSummary, coordinate: coordinate
             )
+        }
+    }
+
+    /// チェックポイントを1つ削除する。同梱のものは全員の画面で非表示にし、
+    /// 管理者が追加したもの・自分で追加した古地図のものは取り除く。
+    static func removeCheckpoint(siteID: String, overlayID: String) {
+        if OldMapCatalog.isBundled(id: overlayID) {
+            AdminCheckpointCloud.remove(siteID: siteID, overlayID: overlayID)
+        } else {
+            CustomOverlayMapStore.deleteCheckpoint(siteID: siteID)
         }
     }
 }

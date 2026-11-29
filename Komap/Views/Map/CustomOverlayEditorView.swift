@@ -167,12 +167,7 @@ struct CustomOverlayEditorView: View {
                 presenting: pointToDelete
             ) { site in
                 Button("「\(site.name)」を削除", role: .destructive) {
-                    if isBundled {
-                        // 全員の画面から消す（管理者が追加したものは取り除き、同梱のものは非表示にする）。
-                        AdminCheckpointCloud.remove(siteID: site.id, overlayID: overlay.id)
-                    } else {
-                        CustomOverlayMapStore.deleteCheckpoint(siteID: site.id)
-                    }
+                    OverlayCheckpointEditing.removeCheckpoint(siteID: site.id, overlayID: overlay.id)
                     checkpoints = HistoricSiteCatalog.sites(forOverlayID: overlay.id)
                     resyncIfPublic()
                 }

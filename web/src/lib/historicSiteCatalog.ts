@@ -14,6 +14,8 @@ export interface HistoricSiteEntry {
   /** この史跡が属する古地図（`OldMapEntry.id`）。 */
   overlayMapID: string;
   coordinate: { lat: number; lng: number };
+  /** 管理者が追加したポイントの説明（同梱のカタログには無い）。 */
+  summary?: string;
 }
 
 // チェックポイントの一覧は catalog/historic_sites.json から生成した generated/catalogData.ts にある。
@@ -40,6 +42,15 @@ const EMPTY_SITES: HistoricSiteEntry[] = [];
 let catalogVersion = 0;
 const listeners = new Set<() => void>();
 let adminCheckpointsRequested = false;
+let hiddenSiteIDs = new Set<string>();
+let extraSites: HistoricSiteEntry[] = [];
+
+function notifyCatalogChanged() {
+  extraSites.sort((a, b) => a.id.localeCompare(b.id));
+  rebuildIndexes([...HISTORIC_SITE_CATALOG.filter((entry) => !hiddenSiteIDs.has(entry.id)), ...extraSites]);
+  catalogVersion += 1;
+  listeners.forEach((listener) => listener());
+}
 
 function loadAdminCheckpoints() {
   if (adminCheckpointsRequested || !db) return;
@@ -53,18 +64,43 @@ function loadAdminCheckpoints() {
         if (typeof data.overlayMapID !== "string") continue;
         if (data.hidden === true) hidden.add(doc.id);
         else if (typeof data.name === "string" && typeof data.lat === "number" && typeof data.lng === "number") {
-          extras.push({ id: doc.id, name: data.name, overlayMapID: data.overlayMapID, coordinate: { lat: data.lat, lng: data.lng } });
+          extras.push({
+            id: doc.id,
+            name: data.name,
+            overlayMapID: data.overlayMapID,
+            coordinate: { lat: data.lat, lng: data.lng },
+            summary: typeof data.summary === "string" ? data.summary : undefined,
+          });
         }
       }
+      hiddenSiteIDs = hidden;
+      extraSites = extras;
       if (hidden.size === 0 && extras.length === 0) return;
-      extras.sort((a, b) => a.id.localeCompare(b.id));
-      rebuildIndexes([...HISTORIC_SITE_CATALOG.filter((entry) => !hidden.has(entry.id)), ...extras]);
-      catalogVersion += 1;
-      listeners.forEach((listener) => listener());
+      notifyCatalogChanged();
     })
     .catch(() => {
       // 読めなくても、同梱のチェックポイントだけで表示を続ける。
     });
+}
+
+/** 管理者が追加したポイントを、待たずに画面へ反映する（クラウドへの書き込み後に呼ぶ）。 */
+export function applyAdminCheckpointAdded(site: HistoricSiteEntry) {
+  extraSites = [...extraSites.filter((entry) => entry.id !== site.id), site];
+  hiddenSiteIDs.delete(site.id);
+  notifyCatalogChanged();
+}
+
+/** 管理者がクラウドへ追加したポイントかどうか（同梱のカタログではなく、削除時は文書ごと消す）。 */
+export function isAdminAddedCheckpoint(siteID: string): boolean {
+  return extraSites.some((entry) => entry.id === siteID);
+}
+
+/** 管理者が削除したポイントを、待たずに画面へ反映する（クラウドへの書き込み後に呼ぶ）。 */
+export function applyAdminCheckpointRemoved(siteID: string) {
+  const wasExtra = extraSites.some((entry) => entry.id === siteID);
+  extraSites = extraSites.filter((entry) => entry.id !== siteID);
+  if (!wasExtra) hiddenSiteIDs.add(siteID);
+  notifyCatalogChanged();
 }
 
 /**

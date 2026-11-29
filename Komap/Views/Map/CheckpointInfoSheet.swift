@@ -34,6 +34,8 @@ struct CheckpointInfoSheet: View {
     /// （現在地チェックインなら`currentSessionID`、過去の旅からのチェックインなら
     /// `nearbyPastRouteID`）。
     var onManualCheckIn: (UUID?) -> Void = { _ in }
+    /// 管理者がこのポイントを削除した時に呼ばれる（シートを閉じて地図を作り直すため）。
+    var onDeleted: () -> Void = {}
 
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var modelContext
@@ -51,6 +53,7 @@ struct CheckpointInfoSheet: View {
     @State private var isManuallyEdited = false
     @State private var errorMessage: String?
     @State private var isEditing = false
+    @State private var isConfirmingDelete = false
 
     private let service = AIHistoryService()
 
@@ -63,6 +66,11 @@ struct CheckpointInfoSheet: View {
     /// 手動チェックインを押した時に紐付ける旅のID。今近くにいればそれを優先する。
     private var manualCheckInRouteID: UUID? {
         isCurrentlyNearby ? currentSessionID : nearbyPastRouteID
+    }
+
+    /// 同梱の古地図は管理者だけ、自分で追加した古地図は誰でもポイントを削除できる。
+    private var canDeleteCheckpoint: Bool {
+        OverlayCheckpointEditing.canEditCheckpoints(overlayID: site.overlayMapID, isAdmin: authService.isAdmin)
     }
 
     private var manualCheckInLabel: String {
@@ -84,6 +92,13 @@ struct CheckpointInfoSheet: View {
                     } else {
                         storyView
                     }
+
+                    if canDeleteCheckpoint {
+                        Button("このポイントを削除", role: .destructive) {
+                            isConfirmingDelete = true
+                        }
+                        .padding(.top, 8)
+                    }
                 }
                 .padding()
             }
@@ -93,7 +108,7 @@ struct CheckpointInfoSheet: View {
                 ToolbarItem(placement: .topBarLeading) {
                     Button("閉じる") { dismiss() }
                 }
-                if canManuallyCheckIn || (!isLoading && errorMessage == nil && !isLockedByPlus) {
+                if canDeleteCheckpoint || canManuallyCheckIn || (!isLoading && errorMessage == nil && !isLockedByPlus) {
                     ToolbarItem(placement: .topBarTrailing) {
                         Menu {
                             if canManuallyCheckIn {
@@ -113,6 +128,13 @@ struct CheckpointInfoSheet: View {
                                     Task { await regenerate() }
                                 } label: {
                                     Label("AIで更新する", systemImage: "arrow.clockwise")
+                                }
+                            }
+                            if canDeleteCheckpoint {
+                                Button(role: .destructive) {
+                                    isConfirmingDelete = true
+                                } label: {
+                                    Label("このポイントを削除", systemImage: "trash")
                                 }
                             }
                         } label: {
@@ -135,6 +157,22 @@ struct CheckpointInfoSheet: View {
             CheckpointStoryEditView(title: storyTitle, bodyText: storyBody) { newTitle, newBody in
                 save(title: newTitle, body: newBody, isManuallyEdited: true)
             }
+        }
+        .confirmationDialog(
+            "このポイントを削除しますか？",
+            isPresented: $isConfirmingDelete,
+            titleVisibility: .visible
+        ) {
+            Button("「\(site.name)」を削除", role: .destructive) {
+                OverlayCheckpointEditing.removeCheckpoint(siteID: site.id, overlayID: site.overlayMapID)
+                onDeleted()
+                dismiss()
+            }
+            Button("キャンセル", role: .cancel) {}
+        } message: {
+            Text(OldMapCatalog.isBundled(id: site.overlayMapID)
+                 ? "全員の地図からこのチェックポイントが消えます。同梱のポイントは非表示になり、管理者が追加したものは取り除かれます。"
+                 : "この古地図からチェックポイントを取り除きます。")
         }
     }
 

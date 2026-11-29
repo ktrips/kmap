@@ -12,6 +12,7 @@ struct OverlayDetailView: View {
     @EnvironmentObject private var authService: AuthService
     @State private var isShowingEditor = false
     @State private var checkpoints: [HistoricSite]
+    @State private var pointToDelete: HistoricSite?
 
     init(overlay: HistoricalOverlayMap, onDeleted: @escaping () -> Void = {}) {
         _overlay = State(initialValue: overlay)
@@ -31,12 +32,20 @@ struct OverlayDetailView: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                OverlayInfoContent(
-                    overlay: overlay,
-                    checkpoints: checkpoints,
-                    category: category,
-                    showsRange: true
-                )
+                VStack(alignment: .leading, spacing: 16) {
+                    if canEdit {
+                        Text("右上の「編集」で地図上にポイントを追加できます。一覧のゴミ箱、または地図上のポイント詳細からも削除できます。同梱の古地図では、変更が全員に届きます。")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                    OverlayInfoContent(
+                        overlay: overlay,
+                        checkpoints: checkpoints,
+                        category: category,
+                        showsRange: true,
+                        onDeleteCheckpoint: canEdit ? { site in pointToDelete = site } : nil
+                    )
+                }
                 .padding()
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
@@ -57,6 +66,21 @@ struct OverlayDetailView: View {
                     onDeleted()
                     dismiss()
                 })
+            }
+            .confirmationDialog(
+                "このポイントを削除しますか？",
+                isPresented: Binding(
+                    get: { pointToDelete != nil },
+                    set: { if !$0 { pointToDelete = nil } }
+                ),
+                titleVisibility: .visible,
+                presenting: pointToDelete
+            ) { site in
+                Button("「\(site.name)」を削除", role: .destructive) {
+                    OverlayCheckpointEditing.removeCheckpoint(siteID: site.id, overlayID: overlay.id)
+                    reload()
+                }
+                Button("キャンセル", role: .cancel) {}
             }
         }
     }

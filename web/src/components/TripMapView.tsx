@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useGoogleMaps } from "../lib/useGoogleMaps";
-import { toDisplay } from "../lib/mapDisplayCoordinate";
+import { fromDisplay, toDisplay } from "../lib/mapDisplayCoordinate";
 import type { OldMapEntry } from "../lib/oldMapCatalog";
 import type { HistoricSiteEntry } from "../lib/historicSiteCatalog";
 
@@ -11,6 +11,10 @@ interface Props {
   oldMap?: OldMapEntry;
   /** この時空旅で使っていた古地図に属する史跡チェックポイント（iOS版と同じ赤いマーカーで表示）。 */
   checkpoints?: HistoricSiteEntry[];
+  /** 管理者がポイントを編集している時、地図のタップで追加する。 */
+  onMapClick?: (coordinate: { lat: number; lng: number }) => void;
+  /** 管理者がポイントを編集している時、マーカーのタップで削除する。 */
+  onCheckpointClick?: (site: HistoricSiteEntry) => void;
 }
 
 /**
@@ -22,7 +26,14 @@ interface Props {
  *   サポートしないため、iOS版で回転させて位置合わせしている古地図
  *   （現状`goshiki-fudo-meiji`のみ）は、Web版では回転無しで表示される。
  */
-export function TripMapView({ latitudes, longitudes, oldMap, checkpoints = [] }: Props) {
+export function TripMapView({
+  latitudes,
+  longitudes,
+  oldMap,
+  checkpoints = [],
+  onMapClick,
+  onCheckpointClick,
+}: Props) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<google.maps.Map | null>(null);
   const polylineRef = useRef<google.maps.Polyline | null>(null);
@@ -30,6 +41,12 @@ export function TripMapView({ latitudes, longitudes, oldMap, checkpoints = [] }:
   const overlayRef = useRef<google.maps.GroundOverlay | null>(null);
   const checkpointMarkersRef = useRef<google.maps.Marker[]>([]);
   const infoWindowRef = useRef<google.maps.InfoWindow | null>(null);
+  const clickListenerRef = useRef<google.maps.MapsEventListener | null>(null);
+  const overlayClickListenerRef = useRef<google.maps.MapsEventListener | null>(null);
+  const onMapClickRef = useRef(onMapClick);
+  const onCheckpointClickRef = useRef(onCheckpointClick);
+  onMapClickRef.current = onMapClick;
+  onCheckpointClickRef.current = onCheckpointClick;
   const { isLoaded, error, isConfigured } = useGoogleMaps();
   const [opacity, setOpacity] = useState(0.6);
 
@@ -71,6 +88,10 @@ export function TripMapView({ latitudes, longitudes, oldMap, checkpoints = [] }:
         title: checkpoint.name,
       });
       marker.addListener("click", () => {
+        if (onCheckpointClickRef.current) {
+          onCheckpointClickRef.current(checkpoint);
+          return;
+        }
         infoWindowRef.current?.setContent(checkpoint.name);
         infoWindowRef.current?.open(map, marker);
       });
@@ -88,6 +109,12 @@ export function TripMapView({ latitudes, longitudes, oldMap, checkpoints = [] }:
       });
       overlayRef.current.setOpacity(opacity);
       overlayRef.current.setMap(map);
+      overlayClickListenerRef.current?.remove();
+      overlayClickListenerRef.current = overlayRef.current.addListener("click", (event: google.maps.MapMouseEvent) => {
+        const latLng = event.latLng;
+        if (!latLng || !onMapClickRef.current) return;
+        onMapClickRef.current(fromDisplay({ lat: latLng.lat(), lng: latLng.lng() }));
+      });
     }
 
     if (path.length >= 2) {
@@ -106,6 +133,13 @@ export function TripMapView({ latitudes, longitudes, oldMap, checkpoints = [] }:
       markerRef.current = new google.maps.Marker({ position: path[0], map });
       map.setCenter(path[0]);
     }
+    clickListenerRef.current?.remove();
+    clickListenerRef.current = map.addListener("click", (event: google.maps.MapMouseEvent) => {
+      const latLng = event.latLng;
+      if (!latLng || !onMapClickRef.current) return;
+      onMapClickRef.current(fromDisplay({ lat: latLng.lat(), lng: latLng.lng() }));
+    });
+
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isLoaded, latitudes, longitudes, oldMap, checkpoints]);
 
