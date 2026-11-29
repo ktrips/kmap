@@ -138,11 +138,15 @@ flowchart LR
   OpenAI/Google）、古地図の削除ができる。公開にするとFirestore（`sharedOverlayMaps`）と
   Storageへ画像・範囲・ポイントを上げ、「みんなの古地図」に出る（編集に合わせて自動更新）。
   メインの地図をタップしてポイントを追加する機能は廃止し、追加は編集画面の中だけにした
-- **管理者による同梱の古地図の編集**: `kenichiyoshida13@gmail.com`（`AuthService.adminEmail`）で
-  サインインしている管理者は、同梱の古地図の詳細画面にも「編集」が出て、名前・画像・
-  ポイント（追加／削除＝非表示）を変更できる。変更は元のデータを書き換えず、端末内の
-  「上書き」（`OverlayOverrideStore`）として保存し、「変更を元に戻す」で同梱の内容に戻せる
-  （この上書きはその端末だけで有効）
+- **管理者による同梱の古地図のポイント編集**: `kenichiyoshida13@gmail.com`（`AuthService.adminEmail`）で
+  サインインしている管理者だけ、同梱の古地図にポイントを追加・削除できる（一般のユーザーには出ない）。
+  - iOS: 地図を3秒長押しして、名前・説明を入力して追加。ポイント詳細シートや一覧のゴミ箱から削除（非表示）
+  - Web: 古地図の詳細で地図をタップして追加。ピンまたは一覧の「削除」で非表示（`window.confirm`で確認）
+  - 追加・非表示は元のデータを書き換えず、Firestoreの`adminCheckpoints`に保存する（`AdminCheckpointCloud`）。
+    全員のアプリ・Webに反映され、読みは誰でも、書きは管理者だけ（`firebase/firestore.rules`）。
+    端末は最後に読んだ内容を保存しているので、オフラインでも表示できる
+  - 名前・画像の変更と「変更を元に戻す」は従来どおり端末内の「上書き」（`OverlayOverrideStore`）で、
+    その端末だけで有効
 - 史跡チェックポイントをタップした時に出る名前表示は、GPSの更新やカメラのパン・ズームで
   巻き添えに閉じられることなく、タップした状態のまま表示され続ける
 - 歩行中にGoogle Maps SDK側のGPU不具合で古地図が透明になって消えてしまっても、
@@ -596,6 +600,43 @@ Xcodeが開いたら、Signing & Capabilities でご自身のDevelopment Teamを
 
 `project.yml` を変更した場合は、再度 `xcodegen generate` を実行してください。
 
+### 1-6. App Store Connectへのアップロード（Archive）
+
+TestFlight・App Storeに出すビルドは、次の手順で作ります（Xcodeに登録したApple IDでサインインしている必要があります）。
+
+1. `project.yml` の `CURRENT_PROJECT_VERSION`（Komap と Komap Watch App の両方）を、前回より大きい数字に上げる（例: 35 → 36）。`MARKETING_VERSION` は表示用のバージョン（例: 1.0）。
+2. `xcodegen generate` でプロジェクトを再生成する。
+3. Xcodeを更新した直後などにArchiveが「license agreements」のエラーで止まる時は、一度だけ次を実行する（対話が必要なため、ターミナルで実行）。
+   ```bash
+   sudo xcodebuild -license accept
+   ```
+4. Archiveを作る。
+   ```bash
+   xcodebuild archive -project Komap.xcodeproj -scheme Komap -configuration Release \
+     -destination 'generic/platform=iOS' -archivePath /tmp/Komap.xcarchive -allowProvisioningUpdates
+   ```
+5. エクスポート設定（`/tmp/KomapExportOptions.plist`。リポジトリには含めない）を次の内容で作り、App Store Connectへアップロードする。
+   ```xml
+   <dict>
+     <key>method</key><string>app-store-connect</string>
+     <key>destination</key><string>upload</string>
+     <key>teamID</key><string>N5H836M425</string>
+     <key>signingStyle</key><string>automatic</string>
+     <key>uploadSymbols</key><true/>
+     <key>manageAppVersionAndBuildNumber</key><false/>
+   </dict>
+   ```
+   ```bash
+   xcodebuild -exportArchive -archivePath /tmp/Komap.xcarchive -exportPath /tmp/KomapExport \
+     -exportOptionsPlist /tmp/KomapExportOptions.plist -allowProvisioningUpdates
+   ```
+6. 変更をコミットして`main`にpushする（`project.yml`だけの変更はWebの自動デプロイの対象外）。
+
+アップロード後、App Store Connectで処理が終わると TestFlight にビルドが出ます。
+`FirebaseFirestoreInternal`・`absl`・`grpc`・`grpcpp`・`openssl_grpc` の dSYM が無いという警告が出ることがありますが、アップロード自体は成功します（Firebase側のシンボルのため、クラッシュログの解析で一部が読めない場合があります）。
+
+完了後は`/tmp`の Archive・エクスポート先を削除してかまいません。
+
 ---
 
 ## Part 2: Webアプリ（map.ktrips.net）のセットアップ
@@ -956,7 +997,8 @@ Komap/
     WatchConnectivityManager.swift # Apple Watchとのコマンド・状態のやり取り
     OldMapSearchService.swift    # AI + 国立国会図書館/Wikimedia Commonsで新しい古地図を探す・作る（範囲の限定・ファンタジー地図）
     CustomOverlayMapStore.swift  # 追加した古地図（画像・ポイント・公開範囲）の端末内保存
-    OverlayOverrideStore.swift   # 管理者による同梱の古地図への変更（上書き）の端末内保存
+    OverlayOverrideStore.swift   # 管理者による同梱の古地図の名前・画像の変更（上書き）の端末内保存
+    AdminCheckpointCloud.swift   # 管理者が追加・非表示にした同梱の古地図のポイントのクラウド同期（adminCheckpoints）
     OverlayMapShareService.swift # 追加した古地図のクラウド公開・取り込み（sharedOverlayMaps）
     TripVideoRenderer.swift      # 軌跡・写真から旅の動画（MP4）を書き出す
     TripVideoStore.swift         # 作った旅の動画の端末内保存
@@ -984,8 +1026,8 @@ Komap Watch App/
 - Google MapsのAPIキーはアプリ内からは変更できません（ビルド時のxcconfigのみ）。
   実運用では課金設定・APIキーの制限（Bundle ID制限など）も併せて設定してください。
 - AIの物語生成・旅日記生成・古地図検索は、選んだプロバイダーのAPIキーが必要で、通信環境とAPI利用料が発生します。
-- 管理者による同梱の古地図の変更は、その端末内の「上書き」で、他のユーザーには配られません
-  （全員に反映するには、クラウドから配る仕組みが別途必要）。
+- 管理者による同梱の古地図の名前・画像の変更は、その端末内の「上書き」で、他のユーザーには配られません
+  （全員に反映するには、クラウドから配る仕組みが別途必要）。ポイントの追加・削除は`adminCheckpoints`で全員に配られます。
 - 「みんなの古地図」「旅の動画のリンク」を使うにはFirebaseの設定とサインインが必要で、
   `sharedOverlayMaps`のルールはデプロイが必要です。
 - Firebase未設定のままでもiOSアプリは起動できますが、クラウド同期・Web連携・
