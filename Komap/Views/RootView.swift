@@ -26,6 +26,8 @@ struct RootView: View {
         }
         // 管理者が追加・非表示にしたチェックポイントを、起動時とアプリに戻った時に読み直す。
         .onChange(of: scenePhase, initial: true) { _, phase in
+            // アイコンのバッジ（未完了の記録・未開封の新しい古地図）を、起動時と背景に移る時に最新にする。
+            AppBadgeService.refresh()
             guard phase == .active else { return }
             Task { await AdminCheckpointCloud.refresh() }
             refreshTravelJournals()

@@ -28,7 +28,14 @@ struct CameraMoveRequest: Equatable {
 /// その時に使っていた古地図・不透明度を復元してマップタブへ切り替えるために使う。
 @MainActor
 final class MapSessionState: ObservableObject {
-    @Published var selectedOverlay: HistoricalOverlayMap? = OldMapCatalog.defaultOverlay
+    @Published var selectedOverlay: HistoricalOverlayMap? = OldMapCatalog.defaultOverlay {
+        didSet {
+            // 新しく追加された古地図を一度開いたら、アイコンのバッジの数に数えないようにする。
+            if let id = selectedOverlay?.id, id != oldValue?.id {
+                AppBadgeService.markOverlayOpened(id)
+            }
+        }
+    }
     @Published var overlayOpacity: Double = MapSessionState.defaultOverlayOpacity
     @Published var cameraMoveRequest: CameraMoveRequest?
     /// 古地図オーバーレイを貼り直したい（作り直しではなく、一旦マップから外して
@@ -102,6 +109,8 @@ final class MapSessionState: ObservableObject {
         if let selected = selectedOverlay, OldMapCatalog.isHiddenBySettings(selected) {
             selectedOverlay = OldMapCatalog.defaultOverlay
         }
+        // 選べる古地図が変わるので、アイコンのバッジの数も計算し直す。
+        AppBadgeService.refresh()
     }
 
     /// 「セットアップ」画面から呼ぶ。次回以降の起動時に使うデフォルト濃度として保存しつつ、

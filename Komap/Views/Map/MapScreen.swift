@@ -342,6 +342,10 @@ struct MapScreen: View {
         .onReceive(NotificationCenter.default.publisher(for: AdminCheckpointCloud.didChange)) { _ in
             recomputeActiveCheckpoints()
         }
+        // 記録中、または保存・破棄を決めていない記録がある間は、アイコンのバッジに1件として数える。
+        .onChange(of: activeWalkSessionID != nil || pendingWalkRoute != nil) { _, hasUnfinishedWalk in
+            AppBadgeService.setUnfinishedWalk(hasUnfinishedWalk)
+        }
     }
 
     var body: some View {

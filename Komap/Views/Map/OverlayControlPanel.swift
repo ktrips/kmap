@@ -191,6 +191,8 @@ struct OldMapPickerSheet: View {
                         onSelect(selectedOverlay)
                     }
                 })
+                // 詳細を開いた古地図は、新しく追加された古地図のバッジの数に数えない。
+                .onAppear { AppBadgeService.markOverlayOpened(overlay.id) }
             }
             .navigationTitle("古地図を選択")
             .navigationBarTitleDisplayMode(.inline)
