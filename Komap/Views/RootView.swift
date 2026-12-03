@@ -178,6 +178,7 @@ private struct MapTopLeftControls: View {
 /// 「Komapの使い方」はセットアップ画面の下部に移した）。
 private struct MapTopRightControls: View {
     @EnvironmentObject private var mapSession: MapSessionState
+    @ObservedObject private var badge = AppBadgeModel.shared
 
     var body: some View {
         VStack(spacing: 10) {
@@ -194,8 +195,17 @@ private struct MapTopRightControls: View {
             } label: {
                 Image(systemName: "book.closed.fill")
                     .roundControlButtonStyle()
+                    .overlay(alignment: .topTrailing) {
+                        if badge.count > 0 {
+                            Circle()
+                                .fill(Color.red)
+                                .frame(width: 12, height: 12)
+                                .overlay(Circle().stroke(Color.white, lineWidth: 1.5))
+                                .offset(x: 2, y: -2)
+                        }
+                    }
             }
-            .accessibilityLabel("マイ時空旅")
+            .accessibilityLabel(badge.count > 0 ? "マイ時空旅（お知らせあり）" : "マイ時空旅")
         }
         .padding(.top, 8)
         .padding(.trailing, 16)
