@@ -11,6 +11,26 @@ import UserNotifications
 ///
 /// 選んでいるリージョンの外の古地図は選べないので、数えない。
 /// バナー通知は出さず、バッジだけを更新する（通知の許可も「バッジ」だけ求める）。
+/// アイコンのバッジに数えている内容を、画面（「マイ時空旅」のお知らせカード）に見せるための状態。
+/// `AppBadgeService.refresh()`が更新する。
+@MainActor
+final class AppBadgeModel: ObservableObject {
+    static let shared = AppBadgeModel()
+
+    /// 記録中、または保存・破棄を決めていない記録があるか。
+    @Published private(set) var hasUnfinishedWalk = false
+    /// まだ開いていない新しい古地図（いま選べるリージョンのもの）。
+    @Published private(set) var newOverlays: [HistoricalOverlayMap] = []
+
+    /// アイコンのバッジに出している数字。
+    var count: Int { (hasUnfinishedWalk ? 1 : 0) + newOverlays.count }
+
+    fileprivate func update(hasUnfinishedWalk: Bool, newOverlays: [HistoricalOverlayMap]) {
+        if self.hasUnfinishedWalk != hasUnfinishedWalk { self.hasUnfinishedWalk = hasUnfinishedWalk }
+        if self.newOverlays.map(\.id) != newOverlays.map(\.id) { self.newOverlays = newOverlays }
+    }
+}
+
 @MainActor
 enum AppBadgeService {
     /// バッジ機能を入れた版までに同梱されていた古地図のID。
@@ -54,8 +74,18 @@ enum AppBadgeService {
     /// 起動・フォアグラウンド・バックグラウンドに移る時、リージョンを変えた時などに呼ぶ。
     static func refresh() {
         detectNewOverlays()
-        let count = (hasUnfinishedWalk ? 1 : 0) + newOverlayCount()
-        apply(count)
+        let newOverlays = unopenedNewOverlays()
+        AppBadgeModel.shared.update(hasUnfinishedWalk: hasUnfinishedWalk, newOverlays: newOverlays)
+        apply((hasUnfinishedWalk ? 1 : 0) + newOverlays.count)
+    }
+
+    /// いま選べる（リージョンの内側の）新しい古地図を、すべて確認済みにする。
+    /// 「マイ時空旅」のお知らせカードの「すべて確認済みにする」から呼ぶ。
+    static func markAllNewOverlaysOpened() {
+        var unopened = storedSet(unopenedIDsKey)
+        unopened.subtract(unopenedNewOverlays().map(\.id))
+        UserDefaults.standard.set(Array(unopened), forKey: unopenedIDsKey)
+        refresh()
     }
 
     // MARK: - 新しく追加された古地図
@@ -77,11 +107,12 @@ enum AppBadgeService {
         defaults.set(Array(unopened), forKey: unopenedIDsKey)
     }
 
-    /// 未開封の古地図のうち、いま選んでいるリージョンで選べるものの数。
-    private static func newOverlayCount() -> Int {
-        storedSet(unopenedIDsKey)
-            .filter { !OldMapCatalog.isHiddenBySettings(overlayID: $0) }
-            .count
+    /// 未開封の古地図のうち、いま選んでいるリージョンで選べるもの（同梱の一覧の並び順）。
+    private static func unopenedNewOverlays() -> [HistoricalOverlayMap] {
+        let unopened = storedSet(unopenedIDsKey)
+        return OldMapCatalog.all.filter {
+            unopened.contains($0.id) && !OldMapCatalog.isHiddenBySettings($0)
+        }
     }
 
     // MARK: - アイコンへの反映

@@ -135,10 +135,16 @@ struct MyTimeTripView: View {
                 case .mine:
                     Group {
                         if places.isEmpty && walkRoutes.isEmpty && collectedStamps.isEmpty && photoPosts.isEmpty {
-                            emptyState
+                            VStack(spacing: 0) {
+                                BadgeNoticeCard()
+                                    .padding([.horizontal, .top])
+                                emptyState
+                            }
                         } else {
                             ScrollView {
                                 VStack(alignment: .leading, spacing: 28) {
+                                    // アイコンのバッジに数えている内容（数えるものが無い間は何も出ない）。
+                                    BadgeNoticeCard()
                                     pointsSection
                                     addPastTripButton
                                     if !walkRoutes.isEmpty {
