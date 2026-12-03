@@ -17,9 +17,6 @@ struct BadgeNoticeCard: View {
         if badge.count > 0 {
             VStack(alignment: .leading, spacing: 12) {
                 header
-                Text("アプリのアイコンの赤い数字は、次の内容の合計です。見たり、解消したりすると数字が減ります。")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
                 if badge.hasUnfinishedWalk {
                     unfinishedWalkRow
                 }
@@ -66,10 +63,6 @@ struct BadgeNoticeCard: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text("未完了の記録（1件）")
                         .font(.subheadline.bold())
-                    Text("記録中、または保存・破棄を決めていない旅があります。マップで保存か破棄を選ぶと数字が減ります。")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                        .multilineTextAlignment(.leading)
                 }
                 Spacer(minLength: 0)
                 Image(systemName: "chevron.right")
@@ -94,10 +87,6 @@ struct BadgeNoticeCard: View {
                 }
                 .font(.caption)
             }
-            Text("タップするとその古地図を地図に表示します。開いた古地図は数に入らなくなります。")
-                .font(.caption)
-                .foregroundStyle(.secondary)
-
             ForEach(visibleOverlays) { overlay in
                 overlayRow(overlay)
             }
