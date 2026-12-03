@@ -144,6 +144,7 @@ private struct MainTabView: View {
 /// 「マイ時空旅」のボタンは右上のセットアップ（ハンバーガー）の真下に移した。
 private struct MapTopLeftControls: View {
     @EnvironmentObject private var mapSession: MapSessionState
+    @ObservedObject private var badge = AppBadgeModel.shared
     @State private var isPresentingOldMapPicker = false
 
     var body: some View {
@@ -155,8 +156,18 @@ private struct MapTopLeftControls: View {
             } label: {
                 Image(systemName: "map")
                     .roundControlButtonStyle()
+                    .overlay(alignment: .topTrailing) {
+                        // 新しい古地図が未開封の間だけ付ける。開くか「すべて確認済みにする」と消える。
+                        if !badge.newOverlays.isEmpty {
+                            Circle()
+                                .fill(Color.red)
+                                .frame(width: 12, height: 12)
+                                .overlay(Circle().stroke(Color.white, lineWidth: 1.5))
+                                .offset(x: 2, y: -2)
+                        }
+                    }
             }
-            .accessibilityLabel("古地図選択")
+            .accessibilityLabel(badge.newOverlays.isEmpty ? "古地図選択" : "古地図選択（新しい古地図あり）")
         }
         .padding(.top, 8)
         .padding(.leading, 16)
