@@ -3,6 +3,7 @@ import SwiftUI
 /// 画面下部に浮かせる、古地図の選択と不透明度（現在の地図 ⇔ 古地図）の切り替えパネル。
 struct OverlayControlPanel: View {
     @EnvironmentObject private var mapSession: MapSessionState
+    @ObservedObject private var badge = AppBadgeModel.shared
     @Binding var selectedOverlay: HistoricalOverlayMap?
     @Binding var overlayOpacity: Double
     /// 「全ての古地図を表示」が選ばれているかどうか。選ばれている間は、単一の`selectedOverlay`ではなく
@@ -105,6 +106,18 @@ struct OldMapPickerSheet: View {
     var body: some View {
         NavigationStack {
             List {
+                // 更新された（まだ開いていない）古地図のお知らせ。開くと消える。
+                if !badge.newOverlays.isEmpty {
+                    Section {
+                        ForEach(badge.newOverlays) { overlay in
+                            overlayRow(for: overlay)
+                        }
+                    } header: {
+                        Label("新しい古地図", systemImage: "bell.badge.fill")
+                            .foregroundStyle(.red)
+                    }
+                }
+
                 Section {
                     Picker(selection: $region) {
                         ForEach(MapRegion.allCases) { region in
