@@ -99,12 +99,45 @@ struct OldMapPickerSheet: View {
     @State private var sharedMaps: [RemoteOverlayMap] = []
     @State private var importingSharedID: String?
     @EnvironmentObject private var authService: AuthService
+    /// まだ開いていない新しい古地図。ある間だけ、一覧の先頭にお知らせを出す。
+    @ObservedObject private var badge = AppBadgeModel.shared
     /// 表示する古地図のリージョン（「設定」の「リージョン」と同じ値）。
     @State private var region: MapRegion = AppSettings.mapRegion
 
     var body: some View {
         NavigationStack {
             List {
+                if !badge.newOverlays.isEmpty {
+                    Section {
+                        VStack(alignment: .leading, spacing: 10) {
+                            Label("新しい古地図が\(badge.newOverlays.count)件追加されました", systemImage: "bell.badge.fill")
+                                .font(.subheadline.bold())
+                                .foregroundStyle(.red)
+                            ForEach(badge.newOverlays) { overlay in
+                                Button {
+                                    select(overlay)
+                                } label: {
+                                    HStack {
+                                        Text(menuTitle(for: overlay))
+                                            .multilineTextAlignment(.leading)
+                                        Spacer(minLength: 8)
+                                        Image(systemName: "chevron.right")
+                                            .font(.caption.bold())
+                                            .foregroundStyle(.tertiary)
+                                    }
+                                    .contentShape(Rectangle())
+                                }
+                                .buttonStyle(.plain)
+                            }
+                            Button("確認しました") {
+                                AppBadgeService.markAllNewOverlaysOpened()
+                            }
+                            .font(.subheadline.bold())
+                        }
+                        .padding(.vertical, 4)
+                    }
+                }
+
                 Section {
                     Picker(selection: $region) {
                         ForEach(MapRegion.allCases) { region in
@@ -332,13 +365,18 @@ struct OldMapPickerSheet: View {
         .buttonStyle(.plain)
     }
 
+    /// 古地図を選んでシートを閉じる。選んだ時点で、新しい古地図のお知らせからも外れる。
+    private func select(_ overlay: HistoricalOverlayMap) {
+        mapSession.isCurrentLocationMode = false
+        isShowingAllOverlays = false
+        selectedOverlay = overlay
+        onSelect(overlay)
+        dismiss()
+    }
+
     private func overlayButton(for overlay: HistoricalOverlayMap) -> some View {
         Button {
-            mapSession.isCurrentLocationMode = false
-            isShowingAllOverlays = false
-            selectedOverlay = overlay
-            onSelect(overlay)
-            dismiss()
+            select(overlay)
         } label: {
             if !isShowingAllOverlays && overlay.id == selectedOverlay?.id {
                 Label(menuTitle(for: overlay), systemImage: "checkmark")
